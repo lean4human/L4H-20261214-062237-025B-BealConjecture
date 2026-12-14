@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "底数可为一，指数最小可为三。六个绑定允许重复，原文同样没有互异或排序要求。",
+      "clause": "en-six-positive-integers",
+      "conclusion": "这些取值条件约束幂等式与其后的公素因子断言，证明时需处理每组满足前件的六元组。",
+      "definitions": "Lean 的 ℕ 含零。对自然数底数要求非零恰好得到正整数，对指数要求大于二同时推出其为正。",
+      "dependencies": "自然数次序中非零等价于正，严格大于二蕴含正。这个域转换只用自然数的基本性质。",
+      "hypotheses": "第 1436 页先要求六个正整数，再限制三个指数严格大于二。Lean 用三个底数非零和三个不等式落实这些条件。",
+      "nonvacuity": "取 A、B、C 全为二，x、y 为三而 z 为四，幂等式两边同为十六，六个变量落在允许范围内。",
+      "quantifiers": "六个变量都在同一外层全称量词中独立取值。花括号只影响参数传递方式，六个变量均为全称绑定。",
+      "scope_and_credit": "英语题面重述 Mauldin 在印本第 1436 页公布的 Andrew Beal 猜想，保留六个自由取值的范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "中文「正整数」排除零与负值，容许底数等于一及变量取相同值。Lean 的前件具有相同效果。",
+      "clause": "zh-six-positive-integers",
+      "conclusion": "若这六个数满足后续条件，结论要求同一个素数同时整除前三个数，后三个数只承担指数角色。",
+      "definitions": "中文所称正整数与自然数中的非零值相同。Lean 由量词后接的非零及不等式守卫实现这一约定。",
+      "dependencies": "只需自然数的正性等价和普通自然数幂，就能把中文取值域转成 Mathlib 中的命题。",
+      "hypotheses": "中文题面随后给出幂等式及三个指数门槛，中文假设还明确区分前三个底数与后三个指数。",
+      "nonvacuity": "二的三次方加二的三次方等于二的四次方，具体填满六个位置并满足中文题面的前件。",
+      "quantifiers": "「设六个」引入任意一组候选值，对应目标的六个全称自然数变量。每组可有自己的公素因子。",
+      "scope_and_credit": "中文复述保留 Mauldin 印本首句的六变量顺序与范围，对应 Andrew Beal 的同一个猜想。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "底数为零在相应前件处排除，底数为一仍属于题域。若单位底数参与合法方程解，该组将是反例。",
+      "clause": "positive-bases",
+      "conclusion": "公因数只针对这三个正底数。其最大公因数为正，因此无公素因子时最大公因数恰为一。",
+      "definitions": "自然数底数 A、B、C 的非零断言恰与逐个取正等价。中文句子后半的指数正性由各自大于二保障。",
+      "dependencies": "自然数非零与正性的等价以及公因数整除正整数的关系足以解释这三个守卫及后续最大公因数。",
+      "hypotheses": "三个非零守卫均需满足。这与第 1436 页的正自然数条件一致，并与后续指数和方程条件共同生效。",
+      "nonvacuity": "把三个底数均取二且将指数取三、三、四，同时满足三个非零条件和幂等式。",
+      "quantifiers": "三个非零前件分别作用于外层量化的 A、B、C，三个底数组成任意满足条件的三元组。",
+      "scope_and_credit": "底数正性来自 Mauldin 第 1436 页的原式，非零守卫沿用固定 Formal Conjectures 第 30 至 32 行。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x 等于二被排除，x 等于三被接受。印本第 1437 页的七的三次方加十三的平方等于二的九次方，交换加数后给出 x 等于二的互素方程解。",
+      "clause": "x-strictly-greater-than-two",
+      "conclusion": "只有 x 也在范围内、其余条件成立时，原问才对该组数推出三底数有公素因子。",
+      "definitions": "英文的 x 大于二与 Lean 的二小于 x 为同一个严格次序关系，在自然数上等价于 x 至少为三。",
+      "dependencies": "门槛只依赖自然数离散次序，同幂等式中的第一指数使用同一个绑定的 x。",
+      "hypotheses": "此不等式是 A 的指数条件。满足 y 和 z 的门槛后，仍须单独检查 x 的门槛。",
+      "nonvacuity": "底数全取二，x 等于三、y 等于三、z 等于四，展示第一指数的最小允许值可以进入合法方程。",
+      "quantifiers": "x 是六个全称变量之一，可单独取任意大于二的自然数。门槛并未要求它与 y 或 z 取值相同。",
+      "scope_and_credit": "Mauldin 印本第 1436 页把 x 单独列入大于二的三个指数中，重述时将门槛写作至少三。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "值二被排除，值三被纳入。印本第 1437 页的七的三次方加十三的平方等于二的九次方，给出 y 等于二时的互素边界例。",
+      "clause": "y-strictly-greater-than-two",
+      "conclusion": "满足第二指数守卫的合法方程解适用三底数公素因子结论，结论没有把 y 用作待整除的底数。",
+      "definitions": "中文公式中 y 大于二对应 Lean 的 2 < y。二者在自然数次序下具有相同边界。",
+      "dependencies": "对应关系只用自然数的严格不等式及普通幂。第二项 B^y 使用的变量就是该守卫中的 y。",
+      "hypotheses": "这个条件只限制第二个加数的指数 y，须与另外两个指数的条件以及方程同时成立。",
+      "nonvacuity": "令第二个加数为二的三次方，第一项也为二的三次方，右边为二的四次方，y 达到允许下界。",
+      "quantifiers": "y 由外层全称量词绑定，允许随 B 独立取值。猜想对每个满足门槛的 y 都有同样要求。",
+      "scope_and_credit": "第 1436 页对第二指数使用与其他指数相同的严格门槛。中文假设把该条件显式列出。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "印本第 1437 页的第一项例子中，把一写作一的三次方，得到一的三次方加二的三次方等于三的平方。互素底数一、二、三因 z 等于二而排除。",
+      "clause": "z-strictly-greater-than-two",
+      "conclusion": "排除 z 等于二的解以后，才对其余满足完整前件的六元组断言三底数共享素因子。",
+      "definitions": "中文的 z 大于二与 Lean 的二小于 z 等价。这个条件同时保证 z 是正整数。",
+      "dependencies": "该守卫只用自然数次序。它限制的是右侧幂 C^z 的绑定指数 z。",
+      "hypotheses": "右侧 C 的幂必须满足 z 大于二，两个左侧指数满足门槛并不能替代第三个守卫。",
+      "nonvacuity": "二的三次方加二的三次方等于二的四次方，其中 z 等于四，说明右侧的严格门槛容许实际方程解。",
+      "quantifiers": "右侧指数 z 同样在外层全称量化。它与左侧两个指数相互独立，三者都要各自越过门槛。",
+      "scope_and_credit": "Beal 猜想的第三个指数也严格大于二。Mauldin 第 1437 页放宽指数的提问另有自己的范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等号允许左右幂值相同，两个左侧幂彼此相等也可。原式没有对三个底数或指数附加互异条件。",
+      "clause": "power-equation",
+      "conclusion": "只有方程成立的合格输入才需要证明公素因子。一个满足等式及所有守卫且最大公因数为一的六元组可否证原问。",
+      "definitions": "A、B、C 分别与 x、y、z 配对取自然数幂，前两项相加后等于第三项，顺序与两份题面和印本一致。",
+      "dependencies": "自然数加法、幂和等式足以表达该正整数方程。将自然数嵌入整数保持这些运算与等式。",
+      "hypotheses": "等号是最后一个推论前件。底数正性和三个严格指数条件均仍有效，方程按整数的非负部分计算。",
+      "nonvacuity": "以 A、B、C 各为二且指数三、三、四代入，两侧都等于十六，完整前件有实例。",
+      "quantifiers": "公式的六个自由书写符号都对应外层的已绑定变量，幂等式筛出满足它的六元组。",
+      "scope_and_credit": "等式取自第 1436 页的 Beal 猜想，其他广义费马方程成果的指数限制仍按各自结论判断。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最大公因数恰为一时结论失败，大于一的最大公因数本身可以是合数。有限集合消除重复元素也保持公因数。",
+      "clause": "en-shared-prime",
+      "conclusion": "Lean 中的严格下界表达原文问的正向全称断言。若找到合法六元组且其最大公因数为一，便可证明同一断言的否定。",
+      "definitions": "设 G 为这三个正底数的最大公因数。G 大于一便有素因子，该素因子整除每个底数。公素因子反向整除正的 G，推出 G 大于一。",
+      "dependencies": "使用 Mathlib 的 Finset.gcd 语义及自然数大于一必有素因子的基本事实。id 使有限集合元素本身参与取最大公因数。",
+      "hypotheses": "最大公因数为正用到三底数均为正。幂等式和指数前件决定何时应用结论，公素因子与最大公因数的等价不另需这些前件。",
+      "nonvacuity": "底数二、二、二和指数三、三、四满足全部前件，G 为二，公素因子可取二。",
+      "quantifiers": "英语先量化任意合格六元组，再在该组六元组内要求存在一个素数同时整除三底数。素数可随该组取值变化。",
+      "scope_and_credit": "Mauldin 的 UNT 作者网页明确写 common prime factor，固定 Formal Conjectures 的第 30 至 32 行采用等价的最大公因数条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "底数出现一时最大公因数必为一，该组还须满足方程和指数条件才是反例。两个底数重复时公素因子条件保持原义。",
+      "clause": "zh-shared-prime-and-direction",
+      "conclusion": "证明 wishpool_target_prop 即回答「是」。给出合格六元组及最大公因数等于一并推出 ¬ wishpool_target_prop，即回答「否」。",
+      "definitions": "有限集合最大公因数大于一提供同一个公素因子。反向把共用素数作为正的最大公因数的因子，即可得到同一严格下界。",
+      "dependencies": "正底数排除最大公因数为零。数学上将全称蕴涵的否定化为存在反例可用经典逻辑，具体反例可直接推出 Lean 否定。",
+      "hypotheses": "该片段以等式作为最后一个前件，外层已限制三个正底数和各自的指数门槛。互素是可能反例的性质。",
+      "nonvacuity": "二、二、二与三、三、四给出合法实例和公素因子二。这个实例验证前件可满足，普遍断言仍需证明。",
+      "quantifiers": "中文「必有一个」对应每组满足前件的六元组各自存在一个素数，三个整除条件共用这一见证，素数不要求唯一。",
+      "scope_and_credit": "中文问句保留 Andrew Beal 原问的完整真假方向。固定上游的一般声明含 sorry，后续 Lean 解答须由本站按同一目标核验。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "718e3ea3abd8181639fc16b1e700575b2822f483046cb56ae6b5059bc3048461",
+  "repository": "lean4human/L4H-20261214-062237-025B-BealConjecture",
+  "reviewer_operation": "site-review-S2N9a_drLncCgQ9UXsnP1wooWNsgeGPVDZ0JnaPdgS8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定原件是 R. Daniel Mauldin 的 A Generalization of Fermat’s Last Theorem: The Beal Conjecture and Prize Problem，Notices of the AMS 44(11)，1997 年 12 月，印本第 1436 至 1437 页。纸本首页该节首段给出六个正整数、三个指数均大于二、指定幂等式与三底数有公因数的完整断言。紧接的重述排除三个指数至少为三且底数互素的解，作者网页明确写出 common prime factor。正底数的最大公因数 G 为正，G 大于一的任一素因子同时整除三底数，反向共用素数整除 G 并使 G 大于一。通读两页，abc 对充分大指数给的是条件性限制，Darmon–Granville 的有限性针对满足倒数和条件的固定指数三元组，文中另处理三个指数均为三的特例，所引 Darmon–Merel 结论只处理 (x, x, 3) 的指数族。第 1437 页还另问允许指数等于二的情形和 Fermat–Catalan 的有限性，它们有各自的前件与验收。固定 Formal Conjectures 第 30 至 32 行的定义与站内命题定义体逐字相同，第 39 至 40 行的一般声明仍为 sorry。第 55 至 58 行在非零整数、三底数最大公因数为一、固定指数 (11, 11, 5) 和十整除底数乘积的条件下，只断言十一整除两个底数之和。第 64 行又显式以 Beal 猜想为前提才推出费马大定理。本次核对的这些资料未提供完整目标的证明或否证。四条管理引文分别覆盖原问、作者重述、1993 年提出时间和 Lean 表述归功。印本 https://web.archive.org/web/20240120072233id_/http://www.ams.org/notices/199711/beal.pdf#page=1 。UNT 作者网页 https://sites.cos.unt.edu/~mauldin/beal.html#:~:text=BEAL%27S%20CONJECTURE 。提出时间 https://web.archive.org/web/20160305081549/http://bealconjecture.com/ 。固定 Lean 声明 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/Wikipedia/BealConjecture.lean#L30-L65 。",
+  "source_digest": "7ab9f127920f958946005fdad8534591d628666ec5aa54f9d0a08c68226707b7",
+  "target_id": "proposition"
+}
