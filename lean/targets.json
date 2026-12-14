@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-062237-025B-BealConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "490ebcfb056439bf0bf8f27bf7b1bf4936a96a3f6f69dad9e67b9ba11c4bfdc4",
+      "source": {
+        "revision": "eeb949b3a30c139cf30f68f5083688fe71daf38a",
+        "path": "README.md",
+        "sha256": "9fc9a444e764d7074076f56fbc648b88c11148b483c840df8a4d31c4489711c5",
+        "authors": [
+          "Andrew Beal"
+        ],
+        "locator": "Printed p. 1436, “The Beal Conjecture”, the first formulation and the restatement immediately below it.",
+        "prior_credit": "Andrew Beal proposed the conjecture. R. Daniel Mauldin announced it in the December 1997 Notices. The Formal Conjectures authors supplied the equivalent greatest common divisor formulation used for this target."
+      },
+      "reading": {
+        "en": {
+          "statement": "Suppose $A^x+B^y=C^z$ for six positive integers $A,B,C,x,y,z$, with each exponent greater than $2$. Must some prime divide all three of $A$, $B$, and $C$?",
+          "title": "Beal Conjecture",
+          "value": "The formal statement fixes the range of all six positive integers and the requirement of a prime factor shared by the three bases. It gives a single target for a proof or a counterexample."
+        },
+        "zh": {
+          "statement": "设六个正整数 $A,B,C,x,y,z$ 满足 $A^x+B^y=C^z$，且三个指数都大于 $2$。是否必有一个素数同时整除 $A$、$B$ 和 $C$？",
+          "title": "Beal 猜想",
+          "value": "形式化命题明确了六个正整数的取值范围和三个底数必须共用一个素因子的条件，可用同一个目标验证证明或反例。"
+        }
+      }
+    }
+  }
 }
