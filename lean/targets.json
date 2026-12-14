@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "490ebcfb056439bf0bf8f27bf7b1bf4936a96a3f6f69dad9e67b9ba11c4bfdc4",
       "source": {
-        "revision": "eeb949b3a30c139cf30f68f5083688fe71daf38a",
+        "revision": "ae425422bef2359b6358637a57003b0e72149c1b",
         "path": "README.md",
-        "sha256": "9fc9a444e764d7074076f56fbc648b88c11148b483c840df8a4d31c4489711c5",
+        "sha256": "7ab9f127920f958946005fdad8534591d628666ec5aa54f9d0a08c68226707b7",
         "authors": [
           "Andrew Beal"
         ],
