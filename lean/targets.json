@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "490ebcfb056439bf0bf8f27bf7b1bf4936a96a3f6f69dad9e67b9ba11c4bfdc4",
-      "source": {
-        "revision": "ae425422bef2359b6358637a57003b0e72149c1b",
-        "path": "README.md",
-        "sha256": "7ab9f127920f958946005fdad8534591d628666ec5aa54f9d0a08c68226707b7",
-        "authors": [
-          "Andrew Beal"
-        ],
-        "locator": "Printed p. 1436, “The Beal Conjecture”, the first formulation and the restatement immediately below it.",
-        "prior_credit": "Andrew Beal proposed the conjecture. R. Daniel Mauldin announced it in the December 1997 Notices. The Formal Conjectures authors supplied the equivalent greatest common divisor formulation used for this target."
-      },
       "reading": {
         "en": {
           "statement": "Suppose $A^x+B^y=C^z$ for six positive integers $A,B,C,x,y,z$, with each exponent greater than $2$. Must some prime divide all three of $A$, $B$, and $C$?",
@@ -35,7 +23,43 @@
           "title": "Beal 猜想",
           "value": "形式化命题明确了六个正整数的取值范围和三个底数必须共用一个素因子的条件，可用同一个目标验证证明或反例。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "底数一允许，零与负数排除。指数三在范围内，指数二在范围外。重复底数在有限集合中折叠，公因数不受影响，相等指数仍在范围内。",
+        "correspondence": {
+          "conclusion": "正向目标要求每组合格解的三底数都有公素因子。否证对应满足同样条件的一组反例，其三个底数的最大公因数为一。",
+          "correspondence": "冻结中英题面与各自假设逐项一致。自然数守卫实现原文的正整数和指数范围，方程使用相同的底数与指数配对，最大公因数下界与同一个素数整除三底数双向等价。",
+          "definitions": "三底数为正自然数，Mathlib 的 Finset.gcd 在 {A, B, C} 上以 id 取最大公因数。最大公因数是正数且大于一当且仅当存在共用的素因子。由幂等式，任一素数若整除两个底数，也整除第三个底数。",
+          "hypotheses": "任意自然数 A、B、C、x、y、z 中，前三个须逐个非零，后三个各自严格大于二。只有在 A 的 x 次方加 B 的 y 次方等于 C 的 z 次方时才触发结论。",
+          "reviewer": "site-review-S2N9a_drLncCgQ9UXsnP1wooWNsgeGPVDZ0JnaPdgS8",
+          "scope": "覆盖 1997 年版第 1436 页的完整 Beal 猜想。第 1437 页的放宽指数问题、Fermat–Catalan 的幂值三元组有限性，以及外部固定指数结果，各有独立范围。",
+          "source_statement": "Mauldin 在 1997 年《Notices》第 44 卷第 11 期印本第 1436 页写出任意六个正整数满足幂等式且各指数大于二时三个底数有公因数，随即等价重述为排除互素底数的解。UNT 作者网页明确写出公素因子。"
+        },
+        "dependencies": "目标只导入 Mathlib，使用自然数、幂、次序以及有限集合最大公因数。对应论证使用素因子存在性和整数整除的基本性质。",
+        "domains": "六个自然数量词是任意取值，前三个非零，后三个严格大于二。不存在额外的排序、互异、固定指数或预先指定的素数。",
+        "evidence": {
+          "audit_sha256": "92eb32567753c6d34b5613b1f83bf272c8ea56e3b1002a0cb81959cb5e8a88fd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "718e3ea3abd8181639fc16b1e700575b2822f483046cb56ae6b5059bc3048461"
+        },
+        "nonvacuity": "A、B、C 都取二，x、y、z 分别取三、三、四，幂等式两边为十六且最大公因数为二。",
+        "preparer": "site-publication-ae425422bef2359b6358637a57003b0e72149c1b",
+        "reviewer": "site-review-S2N9a_drLncCgQ9UXsnP1wooWNsgeGPVDZ0JnaPdgS8",
+        "source_sha256": "7ab9f127920f958946005fdad8534591d628666ec5aa54f9d0a08c68226707b7",
+        "target_digest": "490ebcfb056439bf0bf8f27bf7b1bf4936a96a3f6f69dad9e67b9ba11c4bfdc4"
+      },
+      "source": {
+        "authors": [
+          "Andrew Beal"
+        ],
+        "locator": "Printed p. 1436, “The Beal Conjecture”, the first formulation and the restatement immediately below it.",
+        "path": "README.md",
+        "prior_credit": "Andrew Beal proposed the conjecture. R. Daniel Mauldin announced it in the December 1997 Notices. The Formal Conjectures authors supplied the equivalent greatest common divisor formulation used for this target.",
+        "revision": "ae425422bef2359b6358637a57003b0e72149c1b",
+        "sha256": "7ab9f127920f958946005fdad8534591d628666ec5aa54f9d0a08c68226707b7"
+      },
+      "state": "ready",
+      "target_digest": "490ebcfb056439bf0bf8f27bf7b1bf4936a96a3f6f69dad9e67b9ba11c4bfdc4"
     }
   }
 }
